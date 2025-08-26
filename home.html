@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="shortcut icon" href="assets/k.png" type="image/x-icon">
+    <title>KCash</title>
+</head>
+<body class="bg-[#F4F5F7] min-h-screen text-[#08080878] ">
+    <div class="flex flex-col font-[Outfit,sans-serif] max-w-[560px] mx-auto bg-[#F4F5F7]">
+
+        <div class="bg-white flex justify-between items-center border-b-1 p-3 pb-2 border-[#0808082a]">
+            <div class="flex"><img src="assets/k.png" alt="logo" class="w-[50px]">
+                <div>
+                    <div class="font-semibold text-black">৳ <span id="balance">45000</span></div>
+                    <div class="">Available Balance</div>
+                </div>
+            </div>
+
+            <div><button id="log-out" class=" border-1 border-[#08080830] rounded-md p-1 cursor-pointer"><i class="fa-solid fa-arrow-right-from-bracket rotate-180"></i> Log out</button>
+            </div>
+        </div>
+        
+        <div class="bg-white p-3 pb-5 rounded-bl-2xl rounded-br-2xl" >
+            <h1 class="text-xl font-semibold my-1 text-black">🔥 Welcome to KCash!</h1>
+            <p class="">Enjoy easy and convenient financial services with us. Cashout charge is low and </p>
+
+            <div  id=" features-container" class="flex flex-wrap gap-6 text-[14px] mt-5 justify-center" >
+                <div class="features cursor-pointer flex flex-col justify-center items-center border-1 rounded-xl p-2 min-h-20 w-24 border-[#08080817]" id="add-money">
+                    <img src="assets/wallet1.png" alt="">
+                    <p>Add Money</p>
+                </div>
+                <div class="features cursor-pointer flex flex-col justify-center items-center border-1 rounded-xl p-2 min-h-20 w-24 border-[#08080817]" id="cashout">
+                    <img src="assets/send1.png" alt="">
+                    <p>Cashout</p>
+                </div>
+                <div class="features cursor-pointer flex flex-col justify-center items-center border-1 rounded-xl p-2 min-h-20 w-24 border-[#08080817]" id="transfer">
+                    <img src="assets/money1.png" alt="">
+                    <p>Transfer</p>
+                </div>
+                <div class="features cursor-pointer flex flex-col justify-center items-center border-1 rounded-xl p-2 min-h-20 w-24 border-[#08080817]" id="get-bonus">
+                    <img src="assets/bonus1.png" alt="">
+                    <p>Get bonus</p>
+                </div>
+                <div class="features cursor-pointer flex flex-col justify-center items-center border-1 rounded-xl p-2 min-h-20 w-24 border-[#08080817]" id="pay-bill">
+                    <img src="assets/purse1.png" alt="">
+                    <p>Pay bill</p>
+                </div>
+                <div class="features cursor-pointer flex flex-col justify-center items-center border-1 rounded-xl p-2 min-h-20 w-24 border-[#08080817]" id="transaction">
+                    <img src="assets/transaction1.png" alt="">
+                    <p>Transaction</p>
+                </div>
+                
+            </div>
+        </div>
+
+        <br><br>
+        <div class="forms">
+            <div id="add-money-section" class="form">
+                <h2 class="ml-3 text-black font-semibold">Add Money</h2>
+                <br>
+                <fieldset class="fieldset bg-white border-base-300 rounded-xl border p-6 font-[Outfit,sans-serif]">
+
+                    <label class="label text-[#080808a0] font-[500] text-[16px] ">Select A Bank</label>
+                    <select name="" id="" class="select rounded-3xl border-0 bg-[#F4F5F7] w-auto p-3 focus:outline-none" >
+                        <option selected disabled>Select a bank</option>
+                        <option value="A bank">This bank</option>
+                        <option value="A bank">This bank</option>
+                    </select>
+
+                    <label class="label text-[#080808a0] font-[500] text-[16px] ">Bank Account Number</label>
+                    <input type="text" class="input rounded-3xl border-0 bg-[#F4F5F7] w-auto p-5 focus:outline-none" id="bank-acount-number" placeholder="Enter 11 digit account number" />
+                    
+                    <label class="label text-[#080808a0] font-[500] text-[16px] ">Amount to Add</label>
+                    <input type="text" class="input rounded-3xl border-0 bg-[#F4F5F7] w-auto p-5 focus:outline-none" id="added-money" placeholder="Enter Amount to add" />
+                    
+                    <label class="label text-[#080808a0] font-[500] text-[16px] ">Pin Number</label>
+                    <input type="text" class="input rounded-3xl border-0 bg-[#F4F5F7] w-auto p-5 focus:outline-none" id="pin-number" placeholder="Enter 4 digit pin number" />
+
+                    <button class="btn btn-neutral border-0 rounded-3xl mt-4 bg-[#634922]" id="money-added-btn">Add money</button>
+
+                    <p id="add-money-result" class="text-center"></p>
+                </fieldset>
+            </div>
+
+            <div id="cashout-section" class="form">
+                <h2 class=" ml-3 text-black font-semibold">Cash out</h2>
+                <br>
+                <fieldset class="fieldset  bg-white border-base-300 rounded-xl border p-6 font-[Outfit,sans-serif]">
+
+
+                    <label class="label text-[#080808a0] font-[500] text-[16px] ">Agent Number</label>
+                    <input type="text" class="input rounded-3xl border-0 bg-[#F4F5F7] w-auto p-5 focus:outline-none" id="agent-number" placeholder="Enter 11 digit account number" />
+                    
+                    <label class="label text-[#080808a0] font-[500] text-[16px] ">Amount</label>
+                    <input type="text" class="input rounded-3xl border-0 bg-[#F4F5F7] w-auto p-5 focus:outline-none" id="withdraw-money" placeholder="Enter Amount to withdraw"/>
+                    
+                    <label class="label text-[#080808a0] font-[500] text-[16px] ">Pin Number</label>
+                    <input type="text" class="input rounded-3xl border-0 bg-[#F4F5F7] w-auto p-5 focus:outline-none" id="pin-number-wd" placeholder="Enter 4 digit pin number" />
+
+                    <button class="btn btn-neutral border-0 rounded-3xl mt-4 bg-[#634922]" id="withdraw-btn">Withdraw Money</button>
+
+                    <p id="cashout-result" class="text-center"></p>
+                </fieldset>
+            </div>
+
+            <div id="transfer-section" class="form">
+                <h2 class=" ml-3 text-black font-semibold">Transfer Money</h2>
+                <br>
+                <fieldset class="fieldset bg-white border-base-300 rounded-xl border p-6 font-[Outfit,sans-serif]">
+
+
+                    <label class="label text-[#080808a0] font-[500] text-[16px] ">User Account Number</label>
+                    <input type="text" class="input rounded-3xl border-0 bg-[#F4F5F7] w-auto p-5 focus:outline-none" id="user-account-number" placeholder="Enter 11 digit account number" />
+                    
+                    <label class="label text-[#080808a0] font-[500] text-[16px] ">Amount</label>
+                    <input type="text" class="input rounded-3xl border-0 bg-[#F4F5F7] w-auto p-5 focus:outline-none" id="transfer-money" placeholder="Enter Amount to withdraw"/>
+                    
+                    <label class="label text-[#080808a0] font-[500] text-[16px] ">Pin Number</label>
+                    <input type="text" class="input rounded-3xl border-0 bg-[#F4F5F7] w-auto p-5 focus:outline-none" id="pin-number-tf" placeholder="Enter 4 digit pin number" />
+
+                    <button class="btn btn-neutral border-0 rounded-3xl mt-4 bg-[#634922]" id="transfer-btn">Send Now</button>
+
+                    <p id="transfer-result" class="text-center"></p>
+                </fieldset>
+            </div>
+
+            <div id="get-bonus-section" class="form">
+                <h2 class=" ml-3 text-black font-semibold">Get Bonus</h2>
+                <br>
+                <fieldset class="fieldset bg-white border-base-300 rounded-xl border p-6 font-[Outfit,sans-serif]">
+
+
+                    <label class="label text-[#080808a0] font-[500] text-[16px] ">Enter Bonus Coupon</label>
+                    <input type="text" class="input rounded-3xl border-0 bg-[#F4F5F7] w-auto p-5 focus:outline-none" id="coupon-number" placeholder="Enter your coupon" />
+
+                    <button class="btn btn-neutral border-0 rounded-3xl mt-4 bg-[#634922]" id="coupon-btn">Send Now</button>
+
+                    <p id="coupon-result" class="text-center"></p>
+                </fieldset>
+            </div>
+
+            <div id="pay-bill-section" class="form">
+                <h2 class="ml-3 text-black font-semibold">Pay Bill</h2>
+                <br>
+                <fieldset class="fieldset bg-white border-base-300 rounded-xl border p-6 font-[Outfit,sans-serif]">
+
+                    <label class="label text-[#080808a0] font-[500] text-[16px] ">Select To Pay</label>
+                    <select name="" class="select rounded-3xl border-0 bg-[#F4F5F7] w-auto p-3 focus:outline-none" >
+                        <option selected disabled>Select a bank</option>
+                        <option value="A bank">This bank</option>
+                        <option value="A bank">This bank</option>
+                    </select>
+
+                    <label class="label text-[#080808a0] font-[500] text-[16px] ">Biller Account Number</label>
+                    <input type="text" class="input rounded-3xl border-0 bg-[#F4F5F7] w-auto p-5 focus:outline-none" id="biller-acount-number" placeholder="Enter account number" />
+                    
+                    <label class="label text-[#080808a0] font-[500] text-[16px] ">Amount to pay</label>
+                    <input type="text" class="input rounded-3xl border-0 bg-[#F4F5F7] w-auto p-5 focus:outline-none" id="pay-money" placeholder="Enter Amount to pay" />
+                    
+                    <label class="label text-[#080808a0] font-[500] text-[16px] ">Pin Number</label>
+                    <input type="text" class="input rounded-3xl border-0 bg-[#F4F5F7] w-auto p-5 focus:outline-none" id="pin-number-pay" placeholder="Enter 4 digit pin number" />
+
+                    <button class="btn btn-neutral border-0 rounded-3xl mt-4 bg-[#634922]" id="pay-bill-btn">Pay Now</button>
+
+                    <p id="pay-bill-result" class="text-center"></p>
+                </fieldset>
+            </div>
+
+            <div id="transaction-section" class="form">
+                <fieldset class="fieldset flex justify-between">
+                    <h2 class=" ml-3 text-[16px] text-black font-semibold">Transaction History</h2> 
+                    <p>View All</p>
+                </fieldset>
+                <br>
+                <div id="history" class="mb-10 flex flex-col gap-4">
+                    
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="scripts/home.js"></script>
+</body>
+</html>
